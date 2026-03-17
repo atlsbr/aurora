@@ -1,1 +1,1135 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aurora de Carvalho — Autora de Legado</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600;700&family=Inter:wght@300;400;500;600&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --preto: #0a0a0a;
+            --dourado: #d4af37;
+            --dourado-suave: #f4e4c1;
+            --branco: #fefefe;
+            --cinza: #2a2a2a;
+            --cinza-claro: #f5f5f5;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--preto);
+            color: var(--branco);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
 
+        /* LOADER CINEMATOGRÁFICO */
+        #loader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background: var(--preto);
+            z-index: 10000;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 1s ease, visibility 1s ease;
+        }
+
+        #loader.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .loader-content {
+            text-align: center;
+        }
+
+        .loader-logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 4rem;
+            font-weight: 300;
+            color: var(--dourado);
+            opacity: 0;
+            animation: fadeInLogo 2s ease forwards;
+            letter-spacing: 0.3rem;
+        }
+
+        .loader-subtitle {
+            font-size: 0.9rem;
+            letter-spacing: 0.5rem;
+            color: var(--dourado-suave);
+            margin-top: 1rem;
+            opacity: 0;
+            animation: fadeInSubtitle 2s ease 0.5s forwards;
+        }
+
+        .loader-line {
+            width: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--dourado), transparent);
+            margin: 2rem auto;
+            animation: expandLine 2s ease 1s forwards;
+        }
+
+        @keyframes fadeInLogo {
+            to { opacity: 1; }
+        }
+
+        @keyframes fadeInSubtitle {
+            to { opacity: 0.7; }
+        }
+
+        @keyframes expandLine {
+            to { width: 300px; }
+        }
+
+        /* CANVAS THREE.JS */
+        #canvas-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        /* HEADER */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 1.5rem 5%;
+            z-index: 1000;
+            transition: background 0.3s ease, backdrop-filter 0.3s ease;
+        }
+
+        header.scrolled {
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px rgba(212, 175, 55, 0.1);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.8rem;
+            font-weight: 300;
+            color: var(--dourado);
+            letter-spacing: 0.2rem;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .logo:hover {
+            letter-spacing: 0.3rem;
+            text-shadow: 0 0 20px rgba(212, 175, 55, 0.5);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--branco);
+            text-decoration: none;
+            font-size: 0.9rem;
+            letter-spacing: 0.1rem;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--dourado);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-links a:hover {
+            color: var(--dourado);
+        }
+
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+        }
+
+        .menu-toggle span {
+            width: 25px;
+            height: 2px;
+            background: var(--dourado);
+            transition: all 0.3s ease;
+        }
+
+        /* HERO SECTION */
+        #hero {
+            position: relative;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            overflow: hidden;
+            z-index: 2;
+        }
+
+        .hero-content {
+            max-width: 900px;
+            padding: 0 5%;
+            animation: heroFadeIn 2s ease forwards;
+            opacity: 0;
+            animation-delay: 3.5s;
+        }
+
+        @keyframes heroFadeIn {
+            to { opacity: 1; transform: translateY(0); }
+            from { transform: translateY(30px); }
+        }
+
+        .hero-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(3rem, 8vw, 7rem);
+            font-weight: 300;
+            color: var(--dourado);
+            letter-spacing: 0.3rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.1;
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1rem, 2vw, 1.4rem);
+            color: var(--dourado-suave);
+            letter-spacing: 0.3rem;
+            margin-bottom: 1rem;
+            font-weight: 300;
+        }
+
+        .hero-description {
+            font-size: clamp(1.1rem, 2vw, 1.5rem);
+            color: var(--branco);
+            margin-bottom: 3rem;
+            line-height: 1.8;
+            font-weight: 300;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 1.2rem 3rem;
+            background: transparent;
+            border: 2px solid var(--dourado);
+            color: var(--dourado);
+            text-decoration: none;
+            font-size: 1rem;
+            letter-spacing: 0.2rem;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: var(--dourado);
+            transition: left 0.4s ease;
+            z-index: -1;
+        }
+
+        .cta-button:hover::before {
+            left: 0;
+        }
+
+        .cta-button:hover {
+            color: var(--preto);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.3);
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 3rem;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+        }
+
+        .scroll-indicator::after {
+            content: '↓';
+            color: var(--dourado);
+            font-size: 2rem;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0); }
+            40% { transform: translateX(-50%) translateY(-10px); }
+            60% { transform: translateX(-50%) translateY(-5px); }
+        }
+
+        /* SECTIONS */
+        section {
+            position: relative;
+            padding: 8rem 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+            z-index: 2;
+        }
+
+        .section-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 300;
+            color: var(--dourado);
+            margin-bottom: 3rem;
+            text-align: center;
+            letter-spacing: 0.2rem;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 100px;
+            height: 1px;
+            background: var(--dourado);
+            margin: 1.5rem auto;
+        }
+
+        /* SOBRE */
+        #sobre {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.03) 0%, transparent 100%);
+        }
+
+        .sobre-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .sobre-text {
+            font-size: 1.1rem;
+            line-height: 2;
+            color: var(--cinza-claro);
+        }
+
+        .sobre-text p {
+            margin-bottom: 1.5rem;
+        }
+
+        .sobre-text strong {
+            color: var(--dourado);
+            font-weight: 600;
+        }
+
+        .sobre-image {
+            position: relative;
+            height: 600px;
+            background: linear-gradient(135deg, var(--cinza) 0%, var(--preto) 100%);
+            border: 1px solid var(--dourado);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .sobre-image::before {
+            content: '✒';
+            font-size: 8rem;
+            color: var(--dourado);
+            opacity: 0.2;
+        }
+
+        /* OBRAS */
+        #obras {
+            background: var(--preto);
+        }
+
+        .obras-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+            margin-top: 4rem;
+        }
+
+        .obra-card {
+            background: linear-gradient(135deg, rgba(42, 42, 42, 0.5) 0%, rgba(10, 10, 10, 0.8) 100%);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            padding: 2.5rem;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .obra-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.1), transparent);
+            transition: left 0.6s ease;
+        }
+
+        .obra-card:hover::before {
+            left: 100%;
+        }
+
+        .obra-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--dourado);
+            box-shadow: 0 20px 60px rgba(212, 175, 55, 0.2);
+        }
+
+        .obra-icon {
+            font-size: 3rem;
+            color: var(--dourado);
+            margin-bottom: 1.5rem;
+        }
+
+        .obra-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.8rem;
+            color: var(--dourado);
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .obra-description {
+            color: var(--cinza-claro);
+            margin-bottom: 2rem;
+            line-height: 1.8;
+        }
+
+        .obra-price {
+            font-size: 1.5rem;
+            color: var(--dourado);
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+        }
+
+        .buy-button {
+            display: inline-block;
+            padding: 0.8rem 2rem;
+            background: var(--dourado);
+            color: var(--preto);
+            text-decoration: none;
+            font-weight: 600;
+            letter-spacing: 0.1rem;
+            transition: all 0.3s ease;
+        }
+
+        .buy-button:hover {
+            background: var(--dourado-suave);
+            transform: scale(1.05);
+            box-shadow: 0 5px 20px rgba(212, 175, 55, 0.4);
+        }
+
+        /* PROJETOS */
+        #projetos {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.05) 0%, transparent 100%);
+        }
+
+        .projetos-container {
+            display: grid;
+            gap: 3rem;
+        }
+
+        .projeto-item {
+            background: rgba(42, 42, 42, 0.3);
+            border-left: 3px solid var(--dourado);
+            padding: 3rem;
+            transition: all 0.4s ease;
+        }
+
+        .projeto-item:hover {
+            background: rgba(42, 42, 42, 0.6);
+            padding-left: 4rem;
+        }
+
+        .projeto-tag {
+            display: inline-block;
+            padding: 0.3rem 1rem;
+            background: var(--dourado);
+            color: var(--preto);
+            font-size: 0.8rem;
+            letter-spacing: 0.1rem;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .projeto-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2rem;
+            color: var(--dourado);
+            margin-bottom: 1rem;
+        }
+
+        .projeto-description {
+            color: var(--cinza-claro);
+            line-height: 1.8;
+            margin-bottom: 2rem;
+        }
+
+        /* MANIFESTO */
+        #manifesto {
+            background: var(--preto);
+            text-align: center;
+            padding: 10rem 5%;
+        }
+
+        .manifesto-content {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .manifesto-quote {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(1.5rem, 3vw, 2.5rem);
+            font-style: italic;
+            color: var(--dourado-suave);
+            line-height: 1.8;
+            margin-bottom: 2rem;
+            position: relative;
+        }
+
+        .manifesto-quote::before {
+            content: '"';
+            font-size: 5rem;
+            color: var(--dourado);
+            opacity: 0.3;
+            position: absolute;
+            top: -2rem;
+            left: -2rem;
+        }
+
+        .manifesto-author {
+            color: var(--dourado);
+            letter-spacing: 0.2rem;
+            font-size: 1.1rem;
+        }
+
+        /* CTA FINAL */
+        #contato {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.1) 0%, transparent 100%);
+            text-align: center;
+        }
+
+        .contato-content {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .contato-text {
+            font-size: 1.2rem;
+            color: var(--cinza-claro);
+            margin-bottom: 3rem;
+            line-height: 1.8;
+        }
+
+        .contato-buttons {
+            display: flex;
+            gap: 2rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* FOOTER */
+        footer {
+            background: var(--preto);
+            border-top: 1px solid rgba(212, 175, 55, 0.2);
+            padding: 3rem 5%;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .footer-logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2rem;
+            color: var(--dourado);
+            margin-bottom: 1rem;
+            letter-spacing: 0.2rem;
+        }
+
+        .footer-text {
+            color: var(--cinza-claro);
+            font-size: 0.9rem;
+            opacity: 0.7;
+        }
+
+        /* BOOK OPENING EFFECT */
+        .book-page {
+            position: fixed;
+            top: 0;
+            width: 50%;
+            height: 100vh;
+            background: var(--preto);
+            z-index: 9999;
+            transition: transform 2s cubic-bezier(0.65, 0, 0.35, 1);
+            transform-origin: center;
+        }
+
+        .book-page.left {
+            left: 0;
+            border-right: 1px solid var(--dourado);
+            transform: rotateY(0deg);
+        }
+
+        .book-page.right {
+            right: 0;
+            border-left: 1px solid var(--dourado);
+            transform: rotateY(0deg);
+        }
+
+        .book-page.open.left {
+            transform: rotateY(-90deg);
+        }
+
+        .book-page.open.right {
+            transform: rotateY(90deg);
+        }
+
+        /* PARALLAX ELEMENTS */
+        .parallax-element {
+            position: absolute;
+            opacity: 0.1;
+            pointer-events: none;
+        }
+
+        .parallax-element.star {
+            width: 2px;
+            height: 2px;
+            background: var(--dourado);
+            border-radius: 50%;
+            box-shadow: 0 0 10px var(--dourado);
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .nav-links {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                height: 100vh;
+                width: 70%;
+                background: rgba(10, 10, 10, 0.98);
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                transition: right 0.3s ease;
+                backdrop-filter: blur(10px);
+            }
+
+            .nav-links.active {
+                right: 0;
+            }
+
+            .menu-toggle {
+                display: flex;
+                z-index: 1001;
+            }
+
+            .sobre-content {
+                grid-template-columns: 1fr;
+            }
+
+            .sobre-image {
+                height: 400px;
+            }
+
+            .obras-grid {
+                grid-template-columns: 1fr;
+            }
+
+            section {
+                padding: 5rem 5%;
+            }
+
+            .hero-title {
+                letter-spacing: 0.1rem;
+            }
+
+            .contato-buttons {
+                flex-direction: column;
+            }
+        }
+
+        /* ANIMATIONS */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in-up {
+            animation: fadeInUp 1s ease forwards;
+        }
+
+        /* SCROLL REVEAL */
+        .reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s ease;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- LOADER -->
+    <div id="loader">
+        <div class="loader-content">
+            <div class="loader-logo">AURORA</div>
+            <div class="loader-line"></div>
+            <div class="loader-subtitle">DE CARVALHO</div>
+        </div>
+    </div>
+
+    <!-- BOOK OPENING EFFECT -->
+    <div class="book-page left"></div>
+    <div class="book-page right"></div>
+
+    <!-- THREE.JS CANVAS -->
+    <div id="canvas-container"></div>
+
+    <!-- HEADER -->
+    <header>
+        <nav>
+            <a href="#" class="logo">AURORA</a>
+            <ul class="nav-links">
+                <li><a href="#sobre">SOBRE</a></li>
+                <li><a href="#obras">OBRAS</a></li>
+                <li><a href="#projetos">PROJETOS</a></li>
+                <li><a href="#manifesto">MANIFESTO</a></li>
+                <li><a href="#contato">CONTATO</a></li>
+            </ul>
+            <div class="menu-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </nav>
+    </header>
+
+    <!-- HERO -->
+    <section id="hero">
+        <div class="hero-content">
+            <h1 class="hero-title">AURORA DE CARVALHO</h1>
+            <p class="hero-subtitle">AUTORA DE LEGADO</p>
+            <p class="hero-description">
+                Quarenta anos de histórias escritas à mão. Um legado de empatia, inclusão e transformação social, agora revelado ao mundo.
+            </p>
+            <a href="#obras" class="cta-button">DESCOBRIR OBRAS</a>
+        </div>
+        <div class="scroll-indicator"></div>
+    </section>
+
+    <!-- SOBRE -->
+    <section id="sobre" class="reveal">
+        <h2 class="section-title">Uma Jornada de Décadas</h2>
+        <div class="sobre-content">
+            <div class="sobre-text">
+                <p>
+                    Por mais de <strong>40 anos</strong>, Aurora de Carvalho dedicou sua vida a escrever histórias que tocam o coração e transformam mentes. Como professora e autora, ela criou um universo literário rico em <strong>empatia, inclusão e respeito humano</strong>.
+                </p>
+                <p>
+                    Seus livros infantis, novelas e roteiros — todos escritos à mão com devoção artesanal — carregam mensagens atemporais sobre educação, diversidade e a beleza da condição humana.
+                </p>
+                <p>
+                    Agora, pela primeira vez, esse <strong>legado está sendo digitalizado</strong> para alcançar escolas, instituições, produtoras e leitores ao redor do mundo. Não é apenas literatura. É um movimento de consciência.
+                </p>
+            </div>
+            <div class="sobre-image"></div>
+        </div>
+    </section>
+
+    <!-- OBRAS -->
+    <section id="obras" class="reveal">
+        <h2 class="section-title">Obras Publicadas</h2>
+        <div class="obras-grid">
+            <div class="obra-card">
+                <div class="obra-icon">📖</div>
+                <h3 class="obra-title">Caminhos da Empatia</h3>
+                <p class="obra-description">
+                    Uma coleção de contos infantis que ensinam crianças sobre respeito, diversidade e a importância de ouvir o outro.
+                </p>
+                <div class="obra-price">R$ 45,00</div>
+                <a href="#" class="buy-button">COMPRAR AGORA</a>
+            </div>
+
+            <div class="obra-card">
+                <div class="obra-icon">✨</div>
+                <h3 class="obra-title">Histórias de Inclusão</h3>
+                <p class="obra-description">
+                    Narrativas sensíveis que celebram a diferença e promovem uma educação mais humana e acolhedora.
+                </p>
+                <div class="obra-price">R$ 52,00</div>
+                <a href="#" class="buy-button">COMPRAR AGORA</a>
+            </div>
+
+            <div class="obra-card">
+                <div class="obra-icon">🌟</div>
+                <h3 class="obra-title">Educação do Coração</h3>
+                <p class="obra-description">
+                    Um guia poético para professores e pais sobre como educar com amor, presença e profundidade emocional.
+                </p>
+                <div class="obra-price">R$ 58,00</div>
+                <a href="#" class="buy-button">COMPRAR AGORA</a>
+            </div>
+
+            <div class="obra-card">
+                <div class="obra-icon">🎭</div>
+                <h3 class="obra-title">Teatro da Vida</h3>
+                <p class="obra-description">
+                    Peças teatrais e roteiros que exploram temas sociais com delicadeza, poesia e impacto transformador.
+                </p>
+                <div class="obra-price">R$ 48,00</div>
+                <a href="#" class="buy-button">COMPRAR AGORA</a>
+            </div>
+
+            <div class="obra-card">
+                <div class="obra-icon">💫</div>
+                <h3 class="obra-title">Memórias Manuscritas</h3>
+                <p class="obra-description">
+                    Edição especial com fac-símiles dos originais escritos à mão — uma obra de arte literária e visual.
+                </p>
+                <div class="obra-price">R$ 120,00</div>
+                <a href="#" class="buy-button">COMPRAR AGORA</a>
+            </div>
+
+            <div class="obra-card">
+                <div class="obra-icon">🌙</div>
+                <h3 class="obra-title">Contos Antes de Dormir</h3>
+                <p class="obra-description">
+                    Histórias suaves e profundas para embalar noites e cultivar sonhos de um mundo mais gentil.
+                </p>
+                <div class="obra-price">R$ 42,00</div>
+                <a href="#" class="buy-button">COMPRAR AGORA</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROJETOS -->
+    <section id="projetos" class="reveal">
+        <h2 class="section-title">Projetos Autorais</h2>
+        <div class="projetos-container">
+            <div class="projeto-item">
+                <span class="projeto-tag">NOVELA</span>
+                <h3 class="projeto-title">A Casa dos Sonhos Perdidos</h3>
+                <p class="projeto-description">
+                    Uma novela de 120 capítulos que acompanha três gerações de uma família brasileira, explorando temas como memória, perdão e reconstrução de identidade. Ideal para TV aberta ou streaming.
+                </p>
+                <a href="#contato" class="cta-button">APRESENTAR PROJETO</a>
+            </div>
+
+            <div class="projeto-item">
+                <span class="projeto-tag">ROTEIRO</span>
+                <h3 class="projeto-title">O Silêncio que Fala</h3>
+                <p class="projeto-description">
+                    Longa-metragem sobre uma professora surda que transforma uma escola em crise. Um drama sensível sobre inclusão, comunicação e superação.
+                </p>
+                <a href="#contato" class="cta-button">APRESENTAR PROJETO</a>
+            </div>
+
+            <div class="projeto-item">
+                <span class="projeto-tag">SÉRIE</span>
+                <h3 class="projeto-title">Infâncias Possíveis</h3>
+                <p class="projeto-description">
+                    Série de 8 episódios onde cada capítulo conta a história de uma criança em situação de vulnerabilidade, mostrando caminhos de esperança através da educação.
+                </p>
+                <a href="#contato" class="cta-button">APRESENTAR PROJETO</a>
+            </div>
+
+            <div class="projeto-item">
+                <span class="projeto-tag">TEATRO</span>
+                <h3 class="projeto-title">Cartas ao Futuro</h3>
+                <p class="projeto-description">
+                    Peça teatral interativa onde personagens de diferentes épocas dialogam com o público sobre legado, memória e responsabilidade social.
+                </p>
+                <a href="#contato" class="cta-button">APRESENTAR PROJETO</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- MANIFESTO -->
+    <section id="manifesto" class="reveal">
+        <h2 class="section-title">Manifesto</h2>
+        <div class="manifesto-content">
+            <p class="manifesto-quote">
+                Escrevi à mão porque acredito que as palavras precisam passar pelo coração antes de chegarem ao papel. Cada história é um ato de resistência contra a indiferença. Cada personagem, um convite à empatia. Não escrevo para ser lida — escrevo para que o mundo seja sentido.
+            </p>
+            <p class="manifesto-author">— Aurora de Carvalho</p>
+        </div>
+    </section>
+
+    <!-- CONTATO -->
+    <section id="contato" class="reveal">
+        <h2 class="section-title">Vamos Construir Juntos</h2>
+        <div class="contato-content">
+            <p class="contato-text">
+                Se você é de uma escola, instituição cultural, produtora ou simplesmente alguém que acredita no poder transformador das histórias, vamos conversar.
+            </p>
+            <div class="contato-buttons">
+                <a href="mailto:contato@auroradecarvalho.com" class="cta-button">ENVIAR E-MAIL</a>
+                <a href="#" class="cta-button">PARCERIAS INSTITUCIONAIS</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">AURORA DE CARVALHO</div>
+            <p class="footer-text">
+                © 2024 Aurora de Carvalho. Todos os direitos reservados.<br>
+                Um legado de quatro décadas, agora revelado ao mundo.
+            </p>
+        </div>
+    </footer>
+
+    <!-- THREE.JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+    <script>
+        // LOADER
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.getElementById('loader').classList.add('hidden');
+                document.querySelector('.book-page.left').classList.add('open');
+                document.querySelector('.book-page.right').classList.add('open');
+            }, 4000);
+        });
+
+        // HEADER SCROLL
+        const header = document.querySelector('header');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 100) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // MOBILE MENU
+        const menuToggle = document.querySelector('.menu-toggle');
+        const navLinks = document.querySelector('.nav-links');
+
+        menuToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        navLinks.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+            });
+        });
+
+        // SCROLL REVEAL
+        const reveals = document.querySelectorAll('.reveal');
+        
+        const revealOnScroll = () => {
+            reveals.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const windowHeight = window.innerHeight;
+                
+                if (elementTop < windowHeight - 100) {
+                    element.classList.add('active');
+                }
+            });
+        };
+
+        window.addEventListener('scroll', revealOnScroll);
+        revealOnScroll();
+
+        // THREE.JS SCENE
+        const container = document.getElementById('canvas-container');
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+        const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.setPixelRatio(window.devicePixelRatio);
+        container.appendChild(renderer.domElement);
+
+        // PARTICLES
+        const particlesGeometry = new THREE.BufferGeometry();
+        const particlesCount = 1000;
+        const posArray = new Float32Array(particlesCount * 3);
+
+        for (let i = 0; i < particlesCount * 3; i++) {
+            posArray[i] = (Math.random() - 0.5) * 100;
+        }
+
+        particlesGeometry.setAttribute('position', new THREE.BufferAttribute(posArray, 3));
+
+        const particlesMaterial = new THREE.PointsMaterial({
+            size: 0.05,
+            color: 0xd4af37,
+            transparent: true,
+            opacity: 0.6,
+            blending: THREE.AdditiveBlending
+        });
+
+        const particlesMesh = new THREE.Points(particlesGeometry, particlesMaterial);
+        scene.add(particlesMesh);
+
+        camera.position.z = 30;
+
+        // ANIMATION
+        let mouseX = 0;
+        let mouseY = 0;
+
+        document.addEventListener('mousemove', (event) => {
+            mouseX = (event.clientX / window.innerWidth) * 2 - 1;
+            mouseY = -(event.clientY / window.innerHeight) * 2 + 1;
+        });
+
+        const animate = () => {
+            requestAnimationFrame(animate);
+
+            particlesMesh.rotation.y += 0.0005;
+            particlesMesh.rotation.x += 0.0003;
+
+            camera.position.x += (mouseX * 2 - camera.position.x) * 0.01;
+            camera.position.y += (mouseY * 2 - camera.position.y) * 0.01;
+
+            camera.lookAt(scene.position);
+
+            renderer.render(scene, camera);
+        };
+
+        animate();
+
+        // RESIZE
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+
+        // SMOOTH SCROLL
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // PARALLAX STARS
+        const createStars = () => {
+            for (let i = 0; i < 50; i++) {
+                const star = document.createElement('div');
+                star.className = 'parallax-element star';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                document.body.appendChild(star);
+            }
+        };
+
+        createStars();
+
+        document.addEventListener('mousemove', (e) => {
+            const stars = document.querySelectorAll('.parallax-element.star');
+            const x = e.clientX / window.innerWidth;
+            const y = e.clientY / window.innerHeight;
+
+            stars.forEach((star, index) => {
+                const speed = (index % 3 + 1) * 0.5;
+                star.style.transform = `translate(${x * speed * 20}px, ${y * speed * 20}px)`;
+            });
+        });
+
+        // CURSOR EFFECT
+        const cursor = document.createElement('div');
+        cursor.style.cssText = `
+            position: fixed;
+            width: 20px;
+            height: 20px;
+            border: 1px solid var(--dourado);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9999;
+            transition: transform 0.2s ease;
+            mix-blend-mode: difference;
+        `;
+        document.body.appendChild(cursor);
+
+        document.addEventListener('mousemove', (e) => {
+            cursor.style.left = e.clientX - 10 + 'px';
+            cursor.style.top = e.clientY - 10 + 'px';
+        });
+
+        document.querySelectorAll('a, button, .obra-card').forEach(el => {
+            el.addEventListener('mouseenter', () => {
+                cursor.style.transform = 'scale(2)';
+            });
+            el.addEventListener('mouseleave', () => {
+                cursor.style.transform = 'scale(1)';
+            });
+        });
+    </script>
+</body>
+  </html>
