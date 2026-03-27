@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aurora — O Que o Silêncio Guarda</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&display=swap');
+
+  :root {
+    --ouro: #C9A84C;
+    --ouro-claro: #E8C97D;
+    --noite: #0D0B08;
+    --creme: #F5F0E8;
+    --creme-escuro: #E8E0D0;
+    --marfim: #FAF7F2;
+    --texto: #2C2318;
+    --texto-suave: #5C4A38;
+    --aurora-roxo: #3D1F5E;
+    --aurora-rose: #8B3A5E;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--noite);
+    color: var(--creme);
+    font-family: 'EB Garamond', Georgia, serif;
+    font-size: 18px;
+    line-height: 1.8;
+    overflow-x: hidden;
+  }
+
+  /* CAPA */
+  .capa {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    background: radial-gradient(ellipse at 30% 70%, #1a0a2e 0%, #0D0B08 50%, #0a0806 100%);
+    padding: 60px 40px;
+  }
+
+  .capa::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: 
+      radial-gradient(ellipse at 20% 30%, rgba(139, 58, 94, 0.15) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 70%, rgba(201, 168, 76, 0.1) 0%, transparent 50%),
+      radial-gradient(ellipse at 50% 0%, rgba(61, 31, 94, 0.3) 0%, transparent 60%);
+    pointer-events: none;
+  }
+
+  .capa-ornamento {
+    font-size: 11px;
+    letter-spacing: 6px;
+    color: var(--ouro);
+    text-transform: uppercase;
+    opacity: 0.7;
+    margin-bottom: 50px;
+    font-family: 'Cormorant Garamond', serif;
+    animation: fadeInDown 2s ease forwards;
+  }
+
+  .capa-linha {
+    width: 120px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--ouro), transparent);
+    margin: 0 auto 50px;
+    animation: expandWidth 2.5s ease forwards;
+  }
+
+  .capa-titulo {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(56px, 8vw, 96px);
+    font-weight: 700;
+    color: var(--creme);
+    text-align: center;
+    letter-spacing: -1px;
+    line-height: 1;
+    animation: fadeInUp 2s ease forwards;
+    animation-delay: 0.3s;
+    opacity: 0;
+    position: relative;
+  }
+
+  .capa-titulo span {
+    color: var(--ouro);
+    font-style: italic;
+  }
+
+  .capa-subtitulo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(16px, 2.5vw, 22px);
+    font-style: italic;
+    color: var(--ouro-claro);
+    text-align: center;
+    margin-top: 24px;
+    opacity: 0;
+    animation: fadeInUp 2s ease forwards;
+    animation-delay: 0.8s;
+    letter-spacing: 1px;
+  }
+
+  .capa-autora {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 14px;
+    letter-spacing: 8px;
+    text-transform: uppercase;
+    color: var(--ouro);
+    margin-top: 70px;
+    opacity: 0;
+    animation: fadeInUp 2s ease forwards;
+    animation-delay: 1.3s;
+  }
+
+  .capa-ano {
+    font-size: 12px;
+    color: var(--texto-suave);
+    letter-spacing: 4px;
+    margin-top: 12px;
+    opacity: 0;
+    animation: fadeInUp 2s ease forwards;
+    animation-delay: 1.6s;
+  }
+
+  .estrelas {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    pointer-events: none;
+  }
+
+  .estrela {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background: var(--ouro);
+    border-radius: 50%;
+    animation: piscar var(--dur) infinite alternate;
+    opacity: var(--op);
+  }
+
+  @keyframes piscar {
+    from { opacity: 0.1; }
+    to { opacity: 0.7; }
+  }
+
+  @keyframes fadeInDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 0.7; transform: translateY(0); }
+  }
+
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes expandWidth {
+    from { width: 0; }
+    to { width: 120px; }
+  }
+
+  /* PÁGINA */
+  .pagina {
+    background: var(--marfim);
+    color: var(--texto);
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 80px 80px;
+    position: relative;
+    min-height: 100vh;
+  }
+
+  .pagina + .pagina {
+    border-top: 1px solid var(--creme-escuro);
+  }
+
+  .pagina-separador {
+    background: var(--noite);
+    padding: 60px 40px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .pagina-separador::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: radial-gradient(ellipse at center, rgba(201, 168, 76, 0.05) 0%, transparent 70%);
+  }
+
+  .ornamento-sep {
+    color: var(--ouro);
+    font-size: 28px;
+    letter-spacing: 16px;
+    opacity: 0.4;
+  }
+
+  /* TIPOGRAFIA */
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 4vw, 42px);
+    font-weight: 700;
+    color: var(--noite);
+    line-height: 1.2;
+    margin-bottom: 40px;
+    position: relative;
+    padding-bottom: 24px;
+  }
+
+  h1::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0;
+    width: 60px; height: 2px;
+    background: var(--ouro);
+  }
+
+  h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(20px, 2.5vw, 28px);
+    font-weight: 400;
+    font-style: italic;
+    color: var(--aurora-roxo);
+    margin: 48px 0 24px;
+  }
+
+  p {
+    font-family: 'EB Garamond', serif;
+    font-size: 18px;
+    line-height: 1.95;
+    color: var(--texto);
+    margin-bottom: 24px;
+    text-align: justify;
+    hyphens: auto;
+  }
+
+  p:first-of-type::first-letter {
+    font-family: 'Playfair Display', serif;
+    font-size: 72px;
+    font-weight: 700;
+    color: var(--ouro);
+    float: left;
+    line-height: 0.8;
+    margin: 8px 12px -4px 0;
+    padding: 0;
+  }
+
+  .poema {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 19px;
+    font-style: italic;
+    line-height: 2.1;
+    color: var(--texto-suave);
+    text-align: center;
+    margin: 40px 0;
+    padding: 32px 40px;
+    border-left: 2px solid var(--ouro);
+    border-right: 2px solid var(--ouro);
+    background: rgba(201, 168, 76, 0.04);
+  }
+
+  .citacao {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-style: italic;
+    color: var(--aurora-roxo);
+    text-align: center;
+    margin: 50px 0;
+    padding: 32px;
+    border-top: 1px solid var(--creme-escuro);
+    border-bottom: 1px solid var(--creme-escuro);
+    line-height: 1.6;
+  }
+
+  .numero-capitulo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 11px;
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    color: var(--ouro);
+    margin-bottom: 12px;
+    display: block;
+  }
+
+  .data-nota {
+    font-size: 13px;
+    color: var(--texto-suave);
+    font-style: italic;
+    text-align: right;
+    margin-top: -16px;
+    margin-bottom: 32px;
+    opacity: 0.7;
+  }
+
+  /* DECORATIVO */
+  .floreio {
+    text-align: center;
+    font-size: 24px;
+    color: var(--ouro);
+    opacity: 0.4;
+    margin: 40px 0;
+    letter-spacing: 12px;
+  }
+
+  .ouro { color: var(--ouro); }
+  .italico { font-style: italic; }
+
+  /* CONTRA CAPA / COLOPHON */
+  .colophon {
+    background: var(--noite);
+    min-height: 60vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 80px 40px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .colophon::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: radial-gradient(ellipse at center bottom, rgba(201, 168, 76, 0.08) 0%, transparent 60%);
+  }
+
+  .colophon p {
+    color: var(--texto-suave);
+    font-size: 14px;
+    letter-spacing: 2px;
+    text-align: center;
+    max-width: 500px;
+    margin: 8px auto;
+  }
+
+  .colophon .marca {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    color: var(--ouro);
+    margin-bottom: 24px;
+    font-style: italic;
+  }
+
+  @media (max-width: 600px) {
+    .pagina { padding: 48px 32px; }
+    .capa { padding: 40px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ESTRELAS DECORATIVAS -->
+<div style="position:fixed;top:0;left:0;right:0;bottom:0;pointer-events:none;z-index:-1;"></div>
+
+<!-- ═══════════════════════════════════════ -->
+<!-- CAPA -->
+<!-- ═══════════════════════════════════════ -->
+<div class="capa">
+  <div class="estrelas" id="estrelas"></div>
+
+  <div class="capa-ornamento">Uma vida. Uma voz. Um legado.</div>
+  <div class="capa-linha"></div>
+
+  <h1 class="capa-titulo">
+    <span>Aurora</span>
+  </h1>
+  <div class="capa-subtitulo">O Que o Silêncio Guarda</div>
+
+  <div style="margin-top:60px; opacity:0; animation: fadeInUp 2s ease 1.8s forwards;">
+    <div style="width:80px;height:1px;background:linear-gradient(90deg,transparent,var(--ouro),transparent);margin:0 auto 40px;"></div>
+  </div>
+
+  <div class="capa-autora">Aurora</div>
+  <div class="capa-ano">1962 — 2024</div>
+</div>
+
+<!-- ═══════════════════════════════════════ -->
+<!-- DEDICATÓRIA -->
+<!-- ═══════════════════════════════════════ -->
+<div class="pagina" style="display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:60vh;">
+  <p style="font-family:'Cormorant Garamond',serif;font-size:20px;font-style:italic;text-align:center;color:var(--texto-suave);margin:0;line-height:2.2;">
+    Para cada palavra que ficou guardada<br>
+    esperando a hora certa de existir.<br><br>
+    Para cada sonho que sobreviveu<br>
+    ao silêncio imposto pelo medo.<br><br>
+    Para as mulheres que escrevem em segredo<br>
+    enquanto o mundo dorme.<br><br>
+    <em style="color:var(--ouro);">Esta é a nossa vez.</em>
+  </p>
+</div>
+
+<div class="pagina-separador">
+  <div class="ornamento-sep">✦ ✦ ✦</div>
+</div>
+
+<!-- ═══════════════════════════════════════ -->
+<!-- PREFÁCIO -->
+<!-- ═══════════════════════════════════════ -->
+<div class="pagina">
+  <span class="numero-capitulo">Prefácio</span>
+  <h1>Antes de Começar</h1>
+
+  <p>Você está prestes a entrar em um mundo que existiu, por muito tempo, apenas dentro de mim.</p>
+
+  <p>Durante 39 anos, carreguei histórias que não caberiam em nenhuma conversa de sala de professores, em nenhum almoço de domingo, em nenhum sorriso polido de quem aprende a ser pequena para não assustar o mundo ao redor.</p>
+
+  <p>Escrever, para mim, sempre foi um ato de sobrevivência. Não no sentido dramático que essa palavra carrega — mas no sentido mais verdadeiro: eu escrevia para não esquecer de mim mesma. Para provar, a mim mesma, que ainda havia algo dentro de mim que não havia sido domado pelas expectativas, pelas decepções, pelos anos que passaram mais rápido do que eu esperava.</p>
+
+  <p>Nasci em 1962. Cresci num tempo em que mulheres não eram encorajadas a ter mundos inteiros dentro de si. Éramos ensinadas a ser continentes — a conter, a comportar, a suportar. O que havia de mais selvagem e grandioso em nós deveria ficar guardado, como prata de família que se mostra apenas nas ocasiões certas.</p>
+
+  <div class="citacao">
+    "Guardei minhas histórias como se fossem segredos envergonhados.<br>
+    Hoje entendo que eram tesouros esperando o momento certo de existir."
+  </div>
+
+  <p>Este livro não é uma autobiografia. Não é uma novela. Não é um manual. É uma confissão — ou talvez, uma libertação.</p>
+
+  <p>É o que o silêncio guarda quando finalmente decide falar.</p>
+
+  <p>Bem-vinda ao meu mundo.</p>
+
+  <p style="text-align:right;font-style:italic;color:var(--texto-suave);margin-top:40px;">— <span class="ouro">Aurora</span></p>
+</div>
+
+<div class="pagina-separador">
+  <div class="ornamento-sep">✦ ✦ ✦</div>
+</div>
+
+<!-- ═══════════════════════════════════════ -->
+<!-- CAPÍTULO 1 -->
+<!-- ═══════════════════════════════════════ -->
+<div class="pagina">
+  <span class="numero-capitulo">Capítulo I</span>
+  <h1>A Professora e o Caderno</h1>
+
+  <p>Era o ano de 1986. Eu tinha 24 anos e ensinava português para crianças de 10, 11, 12 anos — crianças que olhavam para mim como se eu tivesse todas as respostas do mundo.</p>
+
+  <p>Não tinha. Mas fingia muito bem.</p>
+
+  <p>Naquela época, eu já escrevia. Escrevia à noite, depois que os exercícios estavam corrigidos, depois que o jantar estava feito, depois que o silêncio do apartamento ficava denso o suficiente para que meus pensamentos tivessem espaço. Escrevia em cadernos de capa preta, com caneta azul, letra miúda e inclinada — a letra de quem aprendeu que ocupar espaço era um privilégio, não um direito.</p>
+
+  <div class="poema">
+    Naquele ano,<br>
+    o mundo não sabia meu nome.<br>
+    Mas o caderno sabia.<br>
+    O caderno sempre soube<br>
+    quem eu era<br>
+    quando eu mesma esquecia.
+  </div>
+
+  <p>A novela que comecei a escrever naquele ano de 1986 não nasceu de um planejamento cuidadoso. Nasceu de uma necessidade quase física — como se as histórias estivessem acumuladas em algum lugar entre o estômago e o coração, e a única saída fosse pela ponta dos dedos, pela caneta, pelo papel.</p>
+
+  <p>Eu escrevia de personagens que eram mais corajosas do que eu. Que diziam em voz alta o que eu sussurrava apenas para mim. Que amavam sem pedir permissão, que partiam quando precisavam partir, que ficavam quando escolhiam ficar — não por medo, mas por amor.</p>
+
+  <p>Eram, em muitos sentidos, quem eu queria ter sido.</p>
+
+  <p>Ou quem eu ainda estava me tornando.</p>
+
+  <h2>A arte de guardar</h2>
+
+  <p>Quando terminei as últimas páginas — eram 300, escritas ao longo de quase dois anos —, fechei o caderno com uma sensação estranha. Não era orgulho. Não era alívio. Era algo mais parecido com reverência.</p>
+
+  <p>Como se eu soubesse, naquele momento, que aquilo era maior do que eu.</p>
+
+  <p>E guardei.</p>
+
+  <p>Não porque fosse ruim. Não porque não prestasse. Guardei porque o mundo ainda não estava pronto — ou porque eu ainda não estava pronta para apresentá-los.</p>
+
+  <p>Às vezes, guardar é o ato mais sábio que podemos fazer por aquilo que amamos.</p>
+</div>
+
+<div class="pagina-separador">
+  <div class="ornamento-sep">✦ ✦ ✦</div>
+</div>
+
+<!-- ═══════════════════════════════════════ -->
+<!-- CAPÍTULO 2 -->
+<!-- ═══════════════════════════════════════ -->
+<div class="pagina">
+  <span class="numero-capitulo">Capítulo II</span>
+  <h1>O Que os Anos Fazem</h1>
+
+  <p>Os anos passaram com a velocidade que só percebemos quando olhamos para trás.</p>
+
+  <p>Ensinei português por décadas. Vi centenas de crianças aprenderem a separar sílabas, a conjugar verbos, a escrever redações que eu corrigia com cuidado e com aquele amor discreto que os professores aprendem a ter — um amor que não pode ser dito em voz alta, mas que se manifesta na atenção, na paciência, no sorriso quando uma criança finalmente entende.</p>
+
+  <p>Em algum lugar, naquele tempo todo, continuei escrevendo. Não a novela — aquela ficou guardada. Mas escrevi outras coisas. Poemas que não mostrei a ninguém. Contos que passei a limpo e depois joguei fora. Reflexões em diários que depois queimei, não por vergonha, mas por um instinto de que algumas coisas são sagradas demais para sobreviver ao olhar alheio.</p>
+
+  <div class="citacao">
+    "Uma mulher que escreve é uma mulher que não desistiu<br>
+    de acreditar que o que ela pensa importa."
+  </div>
+
+  <h2>As crianças que ensinei</h2>
+
+  <p>Tem uma coisa que aprendi ensinando crianças durante todos esses anos: toda criança é uma escritora. Toda criança tem histórias que precisam ser contadas, verdades que precisam de palavras, sentimentos que estão à procura de uma forma.</p>
+
+  <p>O que acontece é que muitas dessas crianças aprendem, cedo demais, que suas histórias não importam. Que são pequenas demais. Que são erradas. Que não cabem nos moldes do que o mundo considera válido.</p>
+
+  <p>Eu vi isso acontecer. E doeu — doeu como só dói quando reconhecemos em outras pessoas uma dor que conhecemos de perto.</p>
+
+  <p>Foi por isso que escrevi o livro infantil que escrevi. Um livro que diz às crianças o que eu gostaria que alguém tivesse me dito: que você é suficiente. Que sua história importa. Que ser diferente não é um defeito — é um superpoder.</p>
+
+  <div class="poema">
+    Para as crianças que aprendi a amar<br>
+    sem nunca dizer em voz alta:<br><br>
+    Vocês foram meus melhores professores.<br>
+    Cada redação imperfeita,<br>
+    cada pergunta sem resposta certa,<br>
+    cada olhar de quem ainda não aprendeu<br>
+    que o mundo tem regras —<br><br>
+    foi vocês me ensinando<br>
+    que o que importa<br>
+    não cabe em nenhuma grade curricular.
+  </div>
+</div>
+
+<div class="pagina-separador">
+  <div class="ornamento-sep">✦ ✦ ✦</div>
+</div>
+
+<!-- ═══════════════════════════════════════ -->
+<!-- CAPÍTULO 3 -->
+<!-- ═══════════════════════════════════════ -->
+<div class="pagina">
+  <span class="numero-capitulo">Capítulo III</span>
+  <h1>Akasha — O Registro de Quem Somos</h1>
+
+  <p>Existe uma palavra em sânscrito que mudou a forma como eu entendo minha própria história.</p>
+
+  <p>Akasha.</p>
+
+  <p>Em sua tradução mais literal, significa "éter" — o elemento que preenche o espaço, que carrega o som, que está em todo lugar ao mesmo tempo. Mas na tradição védica, Akasha é também o registro cósmico: o lugar onde tudo que já foi pensado, sentido, dito, vivido, fica guardado para sempre.</p>
+
+  <p>Quando ouvi isso pela primeira vez, senti algo se mover dentro de mim. Porque eu entendi, naquele momento, por que havia guardado o caderno por 39 anos.</p>
+
+  <p>Ele estava no meu Akasha. Esperando.</p>
+
+  <div class="citacao">
+    "Nada que foi criado com amor se perde.<br>
+    Fica guardado no éter,<br>
+    esperando o momento de voltar."
+  </div>
+
+  <h2>O que o Akasha me ensinou</h2>
+
+  <p>Cada pessoa tem um Akasha — um registro de quem ela é em sua essência mais profunda. Não o que o mundo fez dela, não as máscaras que aprendeu a usar, não os papéis que desempenhou por décadas. Mas o núcleo: o que ela veio fazer, o que ela veio ser, o que ela carrega de mais singular e insubstituível.</p>
+
+  <p>Para mim, esse núcleo sempre foi a escrita. Sempre foram as histórias. Sempre foi a capacidade de olhar para o mundo e enxergar os enredos que ninguém mais vê — as dores que se disfarçam de normalidade, os amores que ficam sem nome, as vitórias que acontecem em silêncio e que ninguém aplaude.</p>
+
+  <p>Com 62 anos, eu finalmente parei de me desculpar por isso.</p>
+
+  <p>Com 62 anos, eu finalmente trouxe o caderno para fora da gaveta.</p>
+
+  <div class="poema">
+    Akasha:<br>
+    o lugar onde suas histórias moram<br>
+    quando você ainda não aprendeu<br>
+    que são suas.<br><br>
+    O registro de quem você sempre foi<br>
+    antes de aprender a ser pequena.<br><br>
+    O espelho que mostra<br>
+    não quem o mundo fez de você —<br>
+    mas quem você era<br>
+    antes do mundo.
+  </div>
+</div>
+
+<div class="pagina-separador">
+  <div class="ornamento-sep">✦ ✦ ✦</div>
+</div>
+
+<!-- ═══════════════════════════════════════ -->
+<!-- CAPÍTULO 4 -->
+<!-- ═══════════════════════════════════════ -->
+<div class="pagina">
+  <span class="numero-capitulo">Capítulo IV</span>
+  <h1>Por Que Aurora</h1>
+
+  <p>Quando me pediram que escolhesse um nome para essa versão pública de mim mesma, não precisei pensar por muito tempo.</p>
+
+  <p>Aurora.</p>
+
+  <p>Em latim, significa o nascer do sol. É o momento exato entre a noite e o dia — quando ainda não é claro, mas já não é escuro. Quando a luz existe, mas ainda tem a textura do sonho.</p>
+
+  <p>É o momento mais honesto do dia.</p>
+
+  <p>Eu escolhi Aurora não por vaidade, mas por verdade. Porque é exatamente isso que sinto quando me senho para escrever: sou a aurora de mim mesma. Ainda emergindo. Ainda me tornando. Depois de décadas de silêncio, finalmente encontrando a voz que sempre existiu, mas que precisava de coragem para sair.</p>
+
+  <h2>O pseudônimo como proteção e como liberdade</h2>
+
+  <p>Há pessoas que escolhem pseudônimos para se esconder. Eu escolhi o meu para poder aparecer.</p>
+
+  <p>Por trás do nome Aurora, sou mais corajosa. Posso dizer o que a professora guardou por décadas. Posso ser a mulher que o mundo ainda está aprendendo a ver. Posso ser tudo que sempre fui, sem o peso do que os outros esperam de mim.</p>
+
+  <p>O pseudônimo não é uma máscara. É, paradoxalmente, meu rosto mais verdadeiro.</p>
+
+  <div class="citacao">
+    "Aurora não é um disfarce.<br>
+    Aurora é o nome que a minha essência<br>
+    sempre soube que tinha."
+  </div>
+
+  <p>Se você está lendo isto, você conhece Aurora. Mas agora você também sabe de onde ela vem — de uma mulher que nasceu em 1962, que passou décadas ensinando crianças a encontrar palavras, que guardou 300 páginas escritas à mão por quase quatro décadas, que chegou aos 62 anos e decidiu que era hora.</p>
+
+  <p>Que era hora de ser vista.</p>
+
+  <p>Que nunca é tarde demais para o amanhecer.</p>
+</div>
+
+<div class="pagina-separador">
+  <div class="ornamento-sep">✦ ✦ ✦</div>
+</div>
+
+<!-- ═══════════════════════════════════════ -->
+<!-- CAPÍTULO 5 — O MANIFESTO -->
+<!-- ═══════════════════════════════════════ -->
+<div class="pagina">
+  <span class="numero-capitulo">Capítulo V</span>
+  <h1>Manifesto da Aurora</h1>
+
+  <p style="font-family:'Cormorant Garamond',serif;font-size:20px;line-height:2.1;font-style:italic;color:var(--texto-suave);">
+    Acredito que toda mulher tem um caderno guardado numa gaveta.<br>
+    Uma história que não foi contada.<br>
+    Um talento que ficou esperando o momento certo.<br>
+    Um nome que nunca foi dito em voz alta.
+  </p>
+
+  <p>Acredito que o momento certo existe. Mas que às vezes precisamos de coragem para criá-lo, em vez de esperar por ele.</p>
+
+  <p>Acredito que 39 anos não são um atraso — são uma amadurecimento. Que uma história que esperou tanto tempo tem raízes mais fundas, verdades mais sedimentadas, amor mais paciente.</p>
+
+  <p>Acredito que nunca é tarde demais para começar. Para publicar. Para aparecer. Para ser vista. Para ser lida. Para ser conhecida.</p>
+
+  <div class="poema">
+    Se você tem algo guardado —<br>
+    um livro, uma música, um projeto, um sonho —<br>
+    eu preciso que você saiba:<br><br>
+    o mundo não está esperando você<br>
+    ficar pronta.<br><br>
+    O mundo está esperando você<br>
+    aparecer.
+  </div>
+
+  <p>Acredito que escrever é um ato político. Que mulheres que escrevem são mulheres que afirmam: minha perspectiva importa. Minha experiência tem valor. Minha voz merece existir.</p>
+
+  <p>Acredito que livros infantis que falam de empatia, de coragem, de diferença, de amor — são formas de criar um mundo melhor. Uma criança de cada vez. Uma história de cada vez.</p>
+
+  <p>Acredito que o Akasha de cada pessoa guarda um tesouro que o mundo precisa. E que parte do trabalho da vida é ter coragem de abrí-lo.</p>
+
+  <p>Este é o meu manifesto. Esta é a Aurora.</p>
+
+  <div class="floreio">✦ ✦ ✦</div>
+
+  <p style="font-family:'Cormorant Garamond',serif;font-size:22px;font-style:italic;text-align:center;color:var(--aurora-roxo);line-height:1.8;">
+    "Nem toda história precisa de um rosto.<br>
+    Algumas precisam só de alma."
+  </p>
+
+  <p style="text-align:right;font-style:italic;color:var(--texto-suave);margin-top:40px;">— <span class="ouro">Aurora</span>, 2024</p>
+</div>
+
+<div class="pagina-separador">
+  <div class="ornamento-sep">✦ ✦ ✦</div>
+</div>
+
+<!-- ═══════════════════════════════════════ -->
+<!-- EPILOGO -->
+<!-- ═══════════════════════════════════════ -->
+<div class="pagina">
+  <span class="numero-capitulo">Epílogo</span>
+  <h1>O Que Vem Agora</h1>
+
+  <p>Com 62 anos, estou apenas começando.</p>
+
+  <p>Sei que essa frase pode soar paradoxal. Mas é a mais verdadeira que já escrevi.</p>
+
+  <p>Porque o começo, para mim, não foi a primeira palavra que escrevi em 1986. O começo foi a decisão de trazer essas palavras para o mundo. De parar de guardar. De parar de esperar um sinal externo de que era hora.</p>
+
+  <p>O sinal sempre foi interno. Sempre foi eu mesma.</p>
+
+  <h2>Os próximos passos</h2>
+
+  <p>Tenho livros para lançar. Tenho histórias ainda dentro de mim que precisam de papel e de luz. Tenho crianças — através dos livros que escreverei — que ainda vão aprender que são suficientes, que são amadas, que podem ser quem são.</p>
+
+  <p>Tenho, também, mulheres para ajudar. Mulheres que têm seus próprios cadernos guardados, seus próprios Akashas esperando para ser descobertos. Para elas, estou criando a Mentoria Akasha — um espaço para encontrar a essência, construir o legado, e transformar o que estava guardado em algo que o mundo possa receber.</p>
+
+  <div class="citacao">
+    "Nunca é tarde demais para o amanhecer.<br>
+    Aurora nasce todos os dias —<br>
+    inclusive dentro de nós."
+  </div>
+
+  <p>Se este livro chegou até você, não foi por acaso. Nada que chega até nós chega por acaso — especialmente as histórias que precisamos ouvir.</p>
+
+  <p>Talvez você também tenha algo guardado.</p>
+
+  <p>Talvez este seja o seu sinal.</p>
+
+  <div class="poema">
+    Abra o caderno.<br>
+    Pegue a caneta.<br>
+    Escreva a primeira frase<br>
+    sem pensar no que vem depois.<br><br>
+    O depois sempre chega<br>
+    para quem começa.<br><br>
+    E o mundo<br>
+    está esperando<br>
+    sua história.
+  </div>
+
+  <p style="text-align:right;font-style:italic;color:var(--texto-suave);margin-top:40px;">Com amor e com alma,<br><span class="ouro" style="font-size:24px;font-family:'Playfair Display',serif;">Aurora</span></p>
+</div>
+
+<!-- ═══════════════════════════════════════ -->
+<!-- COLOPHON / CONTRA CAPA -->
+<!-- ═══════════════════════════════════════ -->
+<div class="colophon">
+  <div class="marca">Aurora</div>
+  <div style="width:60px;height:1px;background:linear-gradient(90deg,transparent,var(--ouro),transparent);margin:0 auto 32px;"></div>
+  <p><em>O Que o Silêncio Guarda</em></p>
+  <p style="margin-top:24px;">Primeira edição digital — 2024</p>
+  <p>Todos os direitos reservados</p>
+  <div style="margin-top:40px;padding-top:40px;border-top:1px solid rgba(201,168,76,0.2);">
+    <p style="color:var(--ouro);letter-spacing:3px;font-size:12px;">📚 LIVROS DA AURORA</p>
+    <p>Novela | Livros Infantis | Produtos Digitais</p>
+    <p style="margin-top:16px;color:var(--ouro);letter-spacing:3px;font-size:12px;">✨ MENTORIA AKASHA</p>
+    <p>Arquitetura de Essência e Império Digital</p>
+    <p style="margin-top:24px;font-size:13px;opacity:0.5;">@auroraescrit.ora</p>
+  </div>
+</div>
+
+<script>
+// Criar estrelas na capa
+const estrelas = document.getElementById('estrelas');
+if (estrelas) {
+  for (let i = 0; i < 60; i++) {
+    const s = document.createElement('div');
+    s.className = 'estrela';
+    s.style.cssText = `
+      top: ${Math.random() * 100}%;
+      left: ${Math.random() * 100}%;
+      --dur: ${2 + Math.random() * 4}s;
+      --op: ${0.1 + Math.random() * 0.5};
+      width: ${Math.random() > 0.8 ? 3 : 2}px;
+      height: ${Math.random() > 0.8 ? 3 : 2}px;
+      animation-delay: ${Math.random() * 5}s;
+    `;
+    estrelas.appendChild(s);
+  }
+}
+</script>
+</body>
+</html>
