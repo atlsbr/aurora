@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cada Criança é Especial — Aurora</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Lato:wght@300;400;700&display=swap');
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ouro: #C9A84C;
+    --ouro-claro: #F0D080;
+    --noite: #0D0A14;
+    --noite-mid: #1A1428;
+    --roxo: #3B1F5E;
+    --roxo-claro: #6B3FA0;
+    --creme: #FDF6E3;
+    --texto: #2A2030;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Lato', sans-serif;
+    background: var(--noite);
+    color: var(--creme);
+    overflow-x: hidden;
+  }
+
+  /* ===== HERO ===== */
+  .hero {
+    min-height: 100vh;
+    background: linear-gradient(160deg, var(--noite) 0%, var(--noite-mid) 40%, var(--roxo) 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 60px 20px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -200px; left: -200px;
+    width: 700px; height: 700px;
+    background: radial-gradient(circle, rgba(201,168,76,0.12) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -150px; right: -150px;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(107,63,160,0.2) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+
+  .hero-inner { position: relative; z-index: 2; max-width: 860px; }
+
+  .hero-badge {
+    display: inline-block;
+    background: linear-gradient(90deg, var(--roxo-claro), var(--ouro));
+    color: #fff;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    padding: 8px 24px;
+    border-radius: 50px;
+    margin-bottom: 32px;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 7vw, 5.5rem);
+    font-weight: 900;
+    line-height: 1.05;
+    color: #fff;
+    margin-bottom: 20px;
+  }
+
+  .hero h1 span {
+    background: linear-gradient(90deg, var(--ouro), var(--ouro-claro));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero-sub {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+    color: rgba(253,246,227,0.75);
+    margin-bottom: 48px;
+    line-height: 1.6;
+  }
+
+  .hero-cta {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--ouro) 0%, var(--ouro-claro) 50%, var(--ouro) 100%);
+    color: var(--noite);
+    font-weight: 900;
+    font-size: 1.15rem;
+    padding: 20px 52px;
+    border-radius: 60px;
+    text-decoration: none;
+    letter-spacing: 1px;
+    box-shadow: 0 8px 40px rgba(201,168,76,0.45);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .hero-cta:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 14px 50px rgba(201,168,76,0.6);
+  }
+
+  .hero-cta small {
+    display: block;
+    font-size: 0.72rem;
+    font-weight: 400;
+    margin-top: 4px;
+    opacity: 0.7;
+    letter-spacing: 0.5px;
+  }
+
+  .stars { color: var(--ouro); font-size: 1.4rem; margin-bottom: 12px; }
+
+  /* ===== BOOK MOCK ===== */
+  .book-section {
+    background: var(--noite-mid);
+    padding: 80px 20px;
+    display: flex;
+    justify-content: center;
+  }
+
+  .book-mock {
+    max-width: 260px;
+    width: 100%;
+    background: linear-gradient(135deg, var(--roxo) 0%, var(--noite) 100%);
+    border-radius: 12px;
+    border: 2px solid var(--ouro);
+    padding: 40px 30px;
+    text-align: center;
+    box-shadow: 0 20px 60px rgba(201,168,76,0.25), 0 0 0 1px rgba(201,168,76,0.1);
+  }
+
+  .book-icon { font-size: 5rem; margin-bottom: 20px; }
+
+  .book-mock h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    color: var(--ouro-claro);
+    margin-bottom: 8px;
+  }
+
+  .book-mock p {
+    font-size: 0.85rem;
+    color: rgba(253,246,227,0.6);
+    font-style: italic;
+  }
+
+  /* ===== SECTION BASE ===== */
+  section { padding: 80px 20px; }
+
+  .container { max-width: 860px; margin: 0 auto; }
+  .container-wide { max-width: 1100px; margin: 0 auto; }
+
+  .section-label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--ouro);
+    margin-bottom: 16px;
+  }
+
+  h2.section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    line-height: 1.15;
+    color: #fff;
+    margin-bottom: 24px;
+  }
+
+  h2.section-title span {
+    color: var(--ouro-claro);
+  }
+
+  p.lead {
+    font-size: 1.15rem;
+    line-height: 1.8;
+    color: rgba(253,246,227,0.8);
+  }
+
+  /* ===== STORY ===== */
+  .story-section { background: var(--noite); }
+
+  .story-quote {
+    border-left: 4px solid var(--ouro);
+    padding: 24px 32px;
+    margin: 40px 0;
+    background: rgba(201,168,76,0.06);
+    border-radius: 0 12px 12px 0;
+  }
+
+  .story-quote p {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 1.3rem;
+    line-height: 1.7;
+    color: var(--ouro-claro);
+  }
+
+  /* ===== BENEFITS GRID ===== */
+  .benefits-section { background: var(--noite-mid); }
+
+  .benefits-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 28px;
+    margin-top: 48px;
+  }
+
+  .benefit-card {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(201,168,76,0.2);
+    border-radius: 16px;
+    padding: 36px 28px;
+    transition: border-color 0.3s, transform 0.3s;
+  }
+
+  .benefit-card:hover {
+    border-color: var(--ouro);
+    transform: translateY(-4px);
+  }
+
+  .benefit-icon { font-size: 2.5rem; margin-bottom: 16px; }
+
+  .benefit-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    color: var(--ouro-claro);
+    margin-bottom: 12px;
+  }
+
+  .benefit-card p {
+    font-size: 0.95rem;
+    line-height: 1.7;
+    color: rgba(253,246,227,0.7);
+  }
+
+  /* ===== FOR WHOM ===== */
+  .for-whom-section { background: var(--noite); }
+
+  .for-whom-list {
+    margin-top: 40px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
+  }
+
+  .for-whom-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    background: rgba(107,63,160,0.12);
+    border-radius: 12px;
+    padding: 20px;
+    border: 1px solid rgba(107,63,160,0.3);
+  }
+
+  .for-whom-item .check {
+    font-size: 1.3rem;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .for-whom-item p {
+    font-size: 0.98rem;
+    line-height: 1.6;
+    color: rgba(253,246,227,0.85);
+  }
+
+  /* ===== AUTHOR ===== */
+  .author-section {
+    background: linear-gradient(135deg, var(--noite-mid), var(--roxo) 100%);
+    text-align: center;
+  }
+
+  .author-avatar {
+    width: 120px; height: 120px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--ouro), var(--roxo-claro));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 3rem;
+    margin: 0 auto 28px;
+    border: 4px solid var(--ouro);
+    box-shadow: 0 0 40px rgba(201,168,76,0.3);
+  }
+
+  .author-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem;
+    color: var(--ouro-claro);
+    margin-bottom: 8px;
+  }
+
+  .author-title {
+    font-size: 0.9rem;
+    color: rgba(253,246,227,0.5);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 28px;
+  }
+
+  .author-bio {
+    max-width: 680px;
+    margin: 0 auto;
+    font-size: 1.05rem;
+    line-height: 1.8;
+    color: rgba(253,246,227,0.8);
+  }
+
+  /* ===== TESTIMONIALS ===== */
+  .testimonials-section { background: var(--noite); }
+
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+    margin-top: 48px;
+  }
+
+  .testimonial-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(201,168,76,0.15);
+    border-radius: 16px;
+    padding: 28px;
+  }
+
+  .testimonial-stars { color: var(--ouro); font-size: 1rem; margin-bottom: 14px; }
+
+  .testimonial-text {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 1rem;
+    line-height: 1.7;
+    color: rgba(253,246,227,0.85);
+    margin-bottom: 18px;
+  }
+
+  .testimonial-author {
+    font-size: 0.85rem;
+    color: var(--ouro);
+    font-weight: 700;
+  }
+
+  /* ===== PRICING ===== */
+  .pricing-section {
+    background: linear-gradient(160deg, var(--noite-mid), var(--roxo));
+    text-align: center;
+  }
+
+  .price-card {
+    max-width: 500px;
+    margin: 48px auto 0;
+    background: rgba(255,255,255,0.05);
+    border: 2px solid var(--ouro);
+    border-radius: 24px;
+    padding: 52px 40px;
+    box-shadow: 0 20px 60px rgba(201,168,76,0.2);
+  }
+
+  .price-original {
+    font-size: 1rem;
+    color: rgba(253,246,227,0.4);
+    text-decoration: line-through;
+    margin-bottom: 8px;
+  }
+
+  .price-main {
+    font-family: 'Playfair Display', serif;
+    font-size: 4rem;
+    font-weight: 900;
+    color: var(--ouro-claro);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+
+  .price-main sup { font-size: 1.8rem; vertical-align: super; }
+
+  .price-desc {
+    font-size: 0.9rem;
+    color: rgba(253,246,227,0.5);
+    margin-bottom: 36px;
+  }
+
+  .price-includes {
+    text-align: left;
+    margin-bottom: 36px;
+  }
+
+  .price-includes li {
+    list-style: none;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+    font-size: 0.98rem;
+    color: rgba(253,246,227,0.8);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .price-includes li span.icon { font-size: 1.2rem; }
+
+  .btn-buy {
+    display: block;
+    background: linear-gradient(135deg, var(--ouro) 0%, var(--ouro-claro) 50%, var(--ouro) 100%);
+    color: var(--noite);
+    font-weight: 900;
+    font-size: 1.2rem;
+    padding: 22px 40px;
+    border-radius: 60px;
+    text-decoration: none;
+    letter-spacing: 1px;
+    box-shadow: 0 8px 40px rgba(201,168,76,0.4);
+    transition: transform 0.2s, box-shadow 0.2s;
+    text-align: center;
+  }
+
+  .btn-buy:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 14px 50px rgba(201,168,76,0.6);
+  }
+
+  .btn-buy small {
+    display: block;
+    font-size: 0.72rem;
+    font-weight: 400;
+    margin-top: 5px;
+    opacity: 0.7;
+  }
+
+  .guarantee {
+    margin-top: 28px;
+    font-size: 0.88rem;
+    color: rgba(253,246,227,0.5);
+  }
+
+  /* ===== FAQ ===== */
+  .faq-section { background: var(--noite); }
+
+  .faq-list { margin-top: 48px; }
+
+  .faq-item {
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    padding: 24px 0;
+  }
+
+  .faq-q {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    color: var(--ouro-claro);
+    margin-bottom: 12px;
+  }
+
+  .faq-a {
+    font-size: 0.98rem;
+    line-height: 1.7;
+    color: rgba(253,246,227,0.7);
+  }
+
+  /* ===== FINAL CTA ===== */
+  .final-cta {
+    background: linear-gradient(160deg, var(--roxo) 0%, var(--noite) 100%);
+    text-align: center;
+    padding: 100px 20px;
+  }
+
+  .final-cta h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    color: #fff;
+    margin-bottom: 20px;
+    line-height: 1.2;
+  }
+
+  .final-cta h2 span { color: var(--ouro-claro); }
+
+  .final-cta p {
+    font-size: 1.1rem;
+    color: rgba(253,246,227,0.7);
+    margin-bottom: 48px;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+    line-height: 1.7;
+    margin-bottom: 48px;
+  }
+
+  /* ===== FOOTER ===== */
+  footer {
+    background: var(--noite);
+    border-top: 1px solid rgba(201,168,76,0.15);
+    text-align: center;
+    padding: 32px 20px;
+    font-size: 0.82rem;
+    color: rgba(253,246,227,0.3);
+  }
+
+  footer span { color: var(--ouro); }
+
+  /* ===== DIVIDER ===== */
+  .divider {
+    width: 60px; height: 3px;
+    background: linear-gradient(90deg, var(--ouro), var(--ouro-claro));
+    border-radius: 2px;
+    margin: 20px 0 40px;
+  }
+
+  /* ===== PULSE ANIMATION ===== */
+  @keyframes pulse {
+    0%, 100% { box-shadow: 0 8px 40px rgba(201,168,76,0.4); }
+    50% { box-shadow: 0 8px 60px rgba(201,168,76,0.7); }
+  }
+  .pulse { animation: pulse 2.5s ease-in-out infinite; }
+
+  /* ===== FLOATING STARS ===== */
+  .star-bg {
+    position: absolute;
+    width: 100%; height: 100%;
+    top: 0; left: 0;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .star {
+    position: absolute;
+    width: 3px; height: 3px;
+    background: var(--ouro);
+    border-radius: 50%;
+    opacity: 0.4;
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+  <div class="star-bg" id="stars"></div>
+  <div class="hero-inner">
+    <div class="hero-badge">✨ Novo Lançamento — Aurora Escritora</div>
+    <div class="stars">★★★★★</div>
+    <h1>Cada Criança<br><span>é Especial</span></h1>
+    <p class="hero-sub">
+      Um livro que ensina o que mais precisamos aprender:<br>
+      enxergar a luz única que existe em cada ser.
+    </p>
+    <a href="https://pay.hotmart.com/I105099280R" class="hero-cta pulse" target="_blank">
+      📚 Quero meu livro agora
+      <small>Acesso imediato · Garantia de 7 dias</small>
+    </a>
+  </div>
+</section>
+
+<!-- ===== BOOK MOCK ===== -->
+<div class="book-section">
+  <div class="book-mock">
+    <div class="book-icon">📖</div>
+    <h3>Cada Criança<br>é Especial</h3>
+    <p>por Aurora — Escritora</p>
+  </div>
+</div>
+
+<!-- ===== STORY ===== -->
+<section class="story-section">
+  <div class="container">
+    <p class="section-label">A história por trás do livro</p>
+    <h2 class="section-title">Uma professora que guardou<br><span>um segredo por décadas</span></h2>
+    <div class="divider"></div>
+    <p class="lead">
+      Por anos, uma professora observou crianças chegarem às salas de aula carregando algo invisível —
+      o peso de não se sentirem suficientes. De não se encaixarem. De serem diferentes em um mundo
+      que ainda não sabia celebrar a diferença.
+    </p>
+    <div class="story-quote">
+      <p>
+        "Escrevi este livro porque vi nos olhos de cada criança uma luz que o mundo ainda não havia aprendido a reconhecer.
+        Quero que toda criança saiba: ela não precisa mudar para ser amada. Ela já é — e sempre foi — especial."
+      </p>
+    </div>
+    <p class="lead">
+      Escrito com a sabedoria de quem passou anos ensinando e aprendendo com crianças, este livro nasceu
+      do amor genuíno pela infância. Cada página é uma declaração de que toda criança merece saber que
+      é única, valiosa e absolutamente irreplacível.
+    </p>
+  </div>
+</section>
+
+<!-- ===== BENEFITS ===== -->
+<section class="benefits-section">
+  <div class="container">
+    <p class="section-label">O que está dentro do livro</p>
+    <h2 class="section-title">Mais do que uma história.<br><span>Uma semente plantada para a vida.</span></h2>
+    <div class="divider"></div>
+    <div class="benefits-grid">
+      <div class="benefit-card">
+        <div class="benefit-icon">💛</div>
+        <h3>Empatia na prática</h3>
+        <p>Histórias envolventes que ensinam as crianças a se colocar no lugar do outro de forma natural e amorosa.</p>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon">🌈</div>
+        <h3>Respeito à diversidade</h3>
+        <p>Personagens que mostram que as diferenças são presentes, não problemas. Toda criança se vê representada.</p>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon">🦋</div>
+        <h3>Autoestima e identidade</h3>
+        <p>Mensagens profundas que ajudam cada criança a entender seu valor único no mundo.</p>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon">🤝</div>
+        <h3>Relacionamentos saudáveis</h3>
+        <p>Ensina como construir amizades baseadas em gentileza, compreensão e respeito mútuo.</p>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon">📖</div>
+        <h3>Linguagem acessível</h3>
+        <p>Escrito para ser compreendido por crianças de 4 a 10 anos, com riqueza de vocabulário e fluidez encantadora.</p>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon">🏫</div>
+        <h3>Ferramenta educativa</h3>
+        <p>Ideal para uso em sala de aula ou em casa, com temas que abrem conversas importantes entre pais, filhos e educadores.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOR WHOM ===== -->
+<section class="for-whom-section">
+  <div class="container">
+    <p class="section-label">Este livro é para você que...</p>
+    <h2 class="section-title">Cada criança em sua vida<br><span>merece este presente</span></h2>
+    <div class="divider"></div>
+    <div class="for-whom-list">
+      <div class="for-whom-item">
+        <span class="check">✨</span>
+        <p>É pai ou mãe e quer criar filhos com empatia, segurança e amor-próprio desde cedo</p>
+      </div>
+      <div class="for-whom-item">
+        <span class="check">✨</span>
+        <p>É professor(a) ou educador(a) e busca ferramentas para abordar diversidade e respeito em sala de aula</p>
+      </div>
+      <div class="for-whom-item">
+        <span class="check">✨</span>
+        <p>É avô ou avó e quer presentear os netos com algo que vai além — que toca a alma</p>
+      </div>
+      <div class="for-whom-item">
+        <span class="check">✨</span>
+        <p>Trabalha com crianças (psicólogos, terapeutas, cuidadores) e precisa de um recurso transformador</p>
+      </div>
+      <div class="for-whom-item">
+        <span class="check">✨</span>
+        <p>Quer presentear uma criança especial com algo que ela vai guardar para sempre no coração</p>
+      </div>
+      <div class="for-whom-item">
+        <span class="check">✨</span>
+        <p>Acredita que valores como bondade, respeito e empatia precisam ser ensinados desde a infância</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== AUTHOR ===== -->
+<section class="author-section">
+  <div class="container" style="text-align:center">
+    <p class="section-label">Quem escreveu</p>
+    <div class="author-avatar">✍️</div>
+    <h2 class="author-name">Aurora</h2>
+    <p class="author-title">Escritora · Ex-professora · Guardiã de histórias</p>
+    <p class="author-bio">
+      Aurora é o nome que escolhi para que minhas palavras falem mais alto do que meu rosto.
+      Professora por vocação, escritora por necessidade da alma — passei décadas observando crianças,
+      aprendendo com elas o que nenhuma faculdade ensina. Este livro é minha homenagem a cada criança
+      que já vi chegar à escola com a luz um pouco apagada. Escrevi para que essa luz nunca se apague.
+    </p>
+  </div>
+</section>
+
+<!-- ===== TESTIMONIALS ===== -->
+<section class="testimonials-section">
+  <div class="container">
+    <p class="section-label">O que estão dizendo</p>
+    <h2 class="section-title">Palavras que chegaram<br><span>até o coração</span></h2>
+    <div class="divider"></div>
+    <div class="testimonials-grid">
+      <div class="testimonial-card">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">"Minha filha de 7 anos pediu para eu ler três vezes seguidas. Na terceira vez ela me disse: 'Mãe, eu também sou especial, né?' Não consegui não chorar."</p>
+        <p class="testimonial-author">— Mariana R., mãe e professora</p>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">"Usei em sala de aula com minha turma do 2º ano. As crianças ficaram em silêncio total durante a leitura. Depois fizeram um desenho de como se viam. Foi lindo demais."</p>
+        <p class="testimonial-author">— Professora Cláudia M.</p>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">"Comprei de presente para meu sobrinho que sofreu bullying. Ele leu e me disse que o livro 'explicou o que ele sentia por dentro'. Um livro necessário para hoje."</p>
+        <p class="testimonial-author">— Fernanda L., tia e psicopedagoga</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PRICING ===== -->
+<section class="pricing-section" id="comprar">
+  <div class="container">
+    <p class="section-label">Invista no futuro de uma criança</p>
+    <h2 class="section-title">Um livro que vale<br><span>uma vida inteira</span></h2>
+    <div class="divider" style="margin: 20px auto 0; display:block;"></div>
+    <div class="price-card">
+      <p class="price-original">De R$ 49,90</p>
+      <p class="price-main"><sup>R$</sup> 24<span style="font-size:2rem">,90</span></p>
+      <p class="price-desc">E-book • Acesso imediato • Para sempre</p>
+      <ul class="price-includes">
+        <li><span class="icon">📚</span> E-book completo em PDF (alta qualidade)</li>
+        <li><span class="icon">🎨</span> Ilustrações originais em cada página</li>
+        <li><span class="icon">📱</span> Leia em qualquer dispositivo — celular, tablet, computador</li>
+        <li><span class="icon">♾️</span> Acesso vitalício — baixe quantas vezes quiser</li>
+        <li><span class="icon">🛡️</span> Garantia incondicional de 7 dias</li>
+      </ul>
+      <a href="https://pay.hotmart.com/I105099280R" class="btn-buy" target="_blank">
+        📖 Quero este livro agora — R$ 24,90
+        <small>🔒 Pagamento 100% seguro via Hotmart</small>
+      </a>
+      <p class="guarantee">🛡️ Garantia de 7 dias. Se não amar, devolvemos seu dinheiro sem perguntas.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FAQ ===== -->
+<section class="faq-section">
+  <div class="container">
+    <p class="section-label">Dúvidas frequentes</p>
+    <h2 class="section-title">Tudo que você<br><span>precisa saber</span></h2>
+    <div class="divider"></div>
+    <div class="faq-list">
+      <div class="faq-item">
+        <p class="faq-q">📱 Em que formato recebo o livro?</p>
+        <p class="faq-a">Você recebe o livro em formato PDF digital, com alta resolução. Pode ler no celular, tablet, computador ou imprimir em casa. O acesso é imediato após a confirmação do pagamento.</p>
+      </div>
+      <div class="faq-item">
+        <p class="faq-q">🎁 Posso presentear outra pessoa com o livro?</p>
+        <p class="faq-a">Sim! Após a compra, você pode compartilhar o arquivo com quem quiser. É um presente incrível para pais, educadores e crianças especiais na sua vida.</p>
+      </div>
+      <div class="faq-item">
+        <p class="faq-q">🧒 Para qual faixa etária é indicado?</p>
+        <p class="faq-a">O livro é ideal para crianças de 4 a 10 anos. Mas adultos também se emocionam — porque dentro de todo adulto ainda existe uma criança que precisou ouvir essas palavras.</p>
+      </div>
+      <div class="faq-item">
+        <p class="faq-q">🛡️ E se eu não gostar?</p>
+        <p class="faq-a">Você tem 7 dias de garantia incondicional. Se por qualquer motivo não ficar satisfeito(a), basta solicitar o reembolso e devolvemos 100% do valor. Sem burocracia, sem perguntas.</p>
+      </div>
+      <div class="faq-item">
+        <p class="faq-q">💳 Quais formas de pagamento são aceitas?</p>
+        <p class="faq-a">Cartão de crédito (até 12x), boleto bancário, Pix e cartão de débito. Tudo processado com segurança pela plataforma Hotmart.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FINAL CTA ===== -->
+<section class="final-cta">
+  <div class="container">
+    <h2>Uma criança que aprende empatia hoje<br><span>muda o mundo amanhã.</span></h2>
+    <p>
+      Este não é só um livro. É uma conversa que vai durar a vida inteira.<br>
+      Dê a uma criança o presente mais poderoso: saber que ela é, e sempre será, especial.
+    </p>
+    <a href="https://pay.hotmart.com/I105099280R" class="btn-buy pulse" style="display:inline-block; padding: 22px 60px;" target="_blank">
+      📚 Sim! Quero este livro agora — R$ 24,90
+      <small>🔒 Seguro · Acesso Imediato · Garantia 7 dias</small>
+    </a>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <p>© 2025 <span>Aurora — Escritora</span>. Todos os direitos reservados.</p>
+  <p style="margin-top: 8px;">Vendido com segurança pela plataforma <span>Hotmart</span>.</p>
+</footer>
+
+<script>
+// Generate stars
+const container = document.getElementById('stars');
+for (let i = 0; i < 60; i++) {
+  const star = document.createElement('div');
+  star.className = 'star';
+  star.style.left = Math.random() * 100 + '%';
+  star.style.top = Math.random() * 100 + '%';
+  star.style.width = (Math.random() * 3 + 1) + 'px';
+  star.style.height = star.style.width;
+  star.style.opacity = (Math.random() * 0.5 + 0.1).toFixed(2);
+  container.appendChild(star);
+}
+</script>
+
+</body>
+  </html>
